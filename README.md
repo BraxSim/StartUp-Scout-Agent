@@ -3,8 +3,6 @@
 ### A lightweight startup research agent for interview preparation  
 Built with **ConnectOnion** and the **OpenAI API**
 
-````markdown
-
 > **Startup Scout Agent** helps you quickly understand a company, startup, or product before an interview.  
 > Provide a company name, plus an optional public website or GitHub repository, and the agent returns a structured scouting brief for smarter preparation.
 
@@ -30,11 +28,15 @@ Rather than trying to be a full research platform, this repo shows a clean and m
 
 The agent takes:
 
+````markdown
 - a **company name** *(required)*
 - a **website URL** *(optional)*
 - a **GitHub repository URL** *(optional)*
+````
 
 It then produces a scouting brief with these seven sections:
+
+````markdown
 
 | Section | Description |
 |---|---|
@@ -47,18 +49,19 @@ It then produces a scouting brief with these seven sections:
 | **7. Three smart questions to ask the founder** | Questions that show preparation and product judgment |
 
 ---
+````
 
 ## 🧩 Why this project uses ConnectOnion
 
 This repo demonstrates ConnectOnion in a direct and recognizable way:
 
+````markdown
 - `Agent(...)` is used as the core runtime
 - plain Python functions are attached as **tools**
 - `agent.input(...)` is used for the main task flow
 - `agent.auto_debug()` is available for debugging
 - `host(agent)` is available for remote-callable mode when supported
-
-> [!TIP]
+````
 > This is **not** a hand-rolled custom loop pretending to be an agent.  
 > It uses the framework in the way the framework is intended to be used.
 

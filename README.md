@@ -197,31 +197,31 @@ This attempts to expose the agent through ConnectOnion hosting.
 
 #### 1. One-line summary
 ```markdown
-A concise description of the company in one sentence.
+- 'A concise description of the company in one sentence.'
 ```
 #### 2. What the company/product does
 ```markdown
-A practical explanation of the core product, platform, or business.
+- 'A practical explanation of the core "product", "platform", or "business".'
 ```
 #### 3. Product philosophy / worldview
 ```markdown
-A short interpretation of how the company seems to think about the world, technology, or users.
+- 'A short interpretation of how the company seems to think about the world, technology, or users.'
 ```
 #### 4. Key differentiators
 ```markdown
-A list of meaningful differences versus more generic competitors or approaches.
+- 'A list of meaningful differences versus more generic competitors or approaches.'
 ```
 #### 5. Risks / open questions
 ```markdown
-Concerns, unknowns, tradeoffs, or missing information worth paying attention to.
+- 'Concerns, unknowns, tradeoffs, or missing information worth paying attention to.'
 ```
 #### 6. Interview talking points
 ```markdown
-Useful points you could bring up in a founder, startup, or product conversation.
+- 'Useful points you could bring up in a "founder", "startup", or "product conversation".'
 ```
 #### 7. Three smart questions to ask the founder
 ```markdown
-Questions that show preparation, curiosity, and strategic thinking.
+- 'Questions that show preparation, curiosity, and strategic thinking.'
 ```
 ---
 

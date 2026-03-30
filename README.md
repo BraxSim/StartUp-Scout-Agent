@@ -1,25 +1,88 @@
+## 🤖 StartUp ScoutAgent
+
+### A lightweight startup research agent for interview preparation  
+Built with **ConnectOnion** and the **OpenAI API**
 
 ````markdown
+
+> **Startup Scout Agent** helps you quickly understand a company, startup, or product before an interview.  
+> Provide a company name, plus an optional public website or GitHub repository, and the agent returns a structured scouting brief for smarter preparation.
+
+---
+
+## ✨ Overview
+
+This project is intentionally **small, focused, and readable**.
+
+It is designed to demonstrate:
+
+- **ConnectOnion** as the agent runtime
+- **plain Python functions** as tools
+- **OpenAI API** as the model layer
+- a practical **interview-prep workflow**
+- a path toward **remote-callable agent hosting**
+
+Rather than trying to be a full research platform, this repo shows a clean and minimal example of an agent that does one thing well.
+
+---
+
+## 🚀 What it does
+
+The agent takes:
+
+- a **company name** *(required)*
+- a **website URL** *(optional)*
+- a **GitHub repository URL** *(optional)*
+
+It then produces a scouting brief with these seven sections:
+
+| Section | Description |
+|---|---|
+| **1. One-line summary** | A concise description of the company in one sentence |
+| **2. What the company/product does** | A practical explanation of the core product, platform, or business |
+| **3. Product philosophy / worldview** | A short interpretation of how the company seems to think |
+| **4. Key differentiators** | Meaningful differences versus generic alternatives |
+| **5. Risks / open questions** | Unknowns, tradeoffs, or concerns worth watching |
+| **6. Interview talking points** | Useful points to raise in a founder or team conversation |
+| **7. Three smart questions to ask the founder** | Questions that show preparation and product judgment |
+
+---
+
+## 🧩 Why this project uses ConnectOnion
+
+This repo demonstrates ConnectOnion in a direct and recognizable way:
+
+- `Agent(...)` is used as the core runtime
+- plain Python functions are attached as **tools**
+- `agent.input(...)` is used for the main task flow
+- `agent.auto_debug()` is available for debugging
+- `host(agent)` is available for remote-callable mode when supported
+
+> [!TIP]
+> This is **not** a hand-rolled custom loop pretending to be an agent.  
+> It uses the framework in the way the framework is intended to be used.
+
+---
+
 ## 📦 Current scope
 
 > [!IMPORTANT]
-> This project is a focused **agent demo** designed for startup research and interview preparation.
+> This is a **demo agent**, not a full production research system.
 
-### What it currently supports
+### Supported right now
 
-- extracting visible text from a public website
-- fetching a public GitHub repository README from common default locations
-- combining multiple public inputs into a single structured source bundle
-- generating a concise interview-prep brief with actionable talking points
+- extracting visible text from a public webpage
+- fetching a public GitHub README from common default locations
+- producing a concise interview-prep brief from available public materials
 
-### What is intentionally out of scope
+### Not supported yet
 
 - authenticated websites
 - private GitHub repositories
 - JavaScript-heavy dynamic scraping
 - multi-page crawling
-- persistent storage or databases
-- a frontend UI
+- persistence or databases
+- a web frontend
 
 ---
 

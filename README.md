@@ -194,33 +194,33 @@ This attempts to expose the agent through ConnectOnion hosting.
 
 ### Example output shape
 
-```text
+
 #### 1. One-line summary
-
+```text
 A concise description of the company in one sentence.
-
+```
 #### 2. What the company/product does
-
+```text
 A practical explanation of the core product, platform, or business.
-
+```
 #### 3. Product philosophy / worldview
-
+```text
 A short interpretation of how the company seems to think about the world, technology, or users.
-
+```
 #### 4. Key differentiators
-
+```text
 A list of meaningful differences versus more generic competitors or approaches.
-
+```
 #### 5. Risks / open questions
-
+```text
 Concerns, unknowns, tradeoffs, or missing information worth paying attention to.
-
+```
 #### 6. Interview talking points
-
+```text
 Useful points you could bring up in a founder, startup, or product conversation.
-
+```
 #### 7. Three smart questions to ask the founder
-
+```text
 Questions that show preparation, curiosity, and strategic thinking.
 ```
 ---
@@ -276,8 +276,6 @@ This project favors:
 ---
 
 ## 🙌 Credits
-
+```text
 Built as a minimal **ConnectOnion + OpenAI** demo for startup scouting and interview preparation.
-
 ```
-

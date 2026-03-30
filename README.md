@@ -1,250 +1,166 @@
+
 ````markdown
-# Startup Scout Agent
+# <div align="center">Startup Scout Agent</div>
 
-*A lightweight CLI-first startup research agent for interview preparation, built with ConnectOnion and the OpenAI API.*
+<div align="center">
 
-Startup Scout Agent helps you quickly understand a company, startup, or product before an interview.  
-Give it a company name, and optionally a public website URL or GitHub repository URL, and it returns a structured scouting brief you can use to prepare smarter conversations.
+### Research any startup in minutes.  
+### A lightweight ConnectOnion-powered agent for interview prep, founder discovery, and product scouting.
 
----
+<br>
 
-## Overview
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
+![OpenAI](https://img.shields.io/badge/OpenAI-API-black)
+![ConnectOnion](https://img.shields.io/badge/ConnectOnion-Agent_Framework-7c3aed)
+![CLI](https://img.shields.io/badge/Interface-CLI-22c55e)
+![Status](https://img.shields.io/badge/Status-Demo-orange)
 
-This project is intentionally small, focused, and readable.
-
-It is designed to demonstrate:
-
-- **ConnectOnion** as the agent runtime
-- **plain Python functions** as tools
-- **OpenAI API** as the model layer
-- a practical **interview-prep workflow**
-- a path toward **remote-callable agent hosting**
-
-Rather than trying to be a full research platform, this repo shows a clean, minimal example of an agent that does one thing well.
+</div>
 
 ---
 
-## What the agent does
+<p align="center">
+  <img src="./assets/hero.png" alt="Startup Scout Agent Banner" width="100%" />
+</p>
 
-The agent takes:
-
-- a **company name** *(required)*
-- a **website URL** *(optional)*
-- a **GitHub repository URL** *(optional)*
-
-It then produces a scouting brief with these seven sections:
-
-1. **One-line summary**  
-2. **What the company/product does**  
-3. **Product philosophy / worldview**  
-4. **Key differentiators**  
-5. **Risks / open questions**  
-6. **Interview talking points**  
-7. **Three smart questions to ask the founder**
+<p align="center">
+  <em>Replace the image above with a polished banner, screenshot, or product mockup.</em>
+</p>
 
 ---
 
-## Why this project demonstrates ConnectOnion
+## Why this exists
 
-This repo uses ConnectOnion in a direct and recognizable way:
+Most interview prep is noisy, repetitive, and shallow.
 
-- `Agent(...)` is the core runtime
-- plain Python functions are attached as **tools**
-- `agent.input(...)` is used for the main task flow
-- `agent.auto_debug()` is available for debugging
-- `host(agent)` is available for remote-callable mode when supported
+**Startup Scout Agent** helps you quickly understand a company from its public surface area — website, GitHub, positioning, and implied product worldview — and turns that into an interview-ready brief.
 
-In other words, this project is not a hand-rolled custom loop pretending to be an agent.  
-It uses the framework in the way the framework is meant to be used.
+Instead of manually skimming pages and trying to extract useful talking points, you get a structured output focused on:
 
----
-
-## Current scope
-
-This is a **demo agent**, not a full production research system.
-
-### Supported right now
-
-- extracting visible text from a public webpage
-- fetching a public GitHub README from common default locations
-- producing a concise interview-prep brief from available public materials
-
-### Not supported yet
-
-- authenticated websites
-- private GitHub repositories
-- JavaScript-heavy dynamic scraping
-- multi-page crawling
-- persistent storage or databases
-- a web frontend
+- what the company actually does
+- how it seems to think
+- what makes it different
+- what might be risky or unclear
+- what you should ask in a real conversation
 
 ---
 
-## Repository structure
+## Highlights
+
+- **ConnectOnion-native agent design**  
+  Uses `Agent(...)` as the runtime and plain Python functions as tools.
+
+- **OpenAI-powered analysis**  
+  Uses the OpenAI API as the reasoning layer.
+
+- **Built for interview prep**  
+  Outputs concise, actionable founder / startup talking points.
+
+- **Simple tool architecture**  
+  Public web text + GitHub README + structured synthesis.
+
+- **Debuggable**  
+  Supports `agent.auto_debug()` for inspection and iteration.
+
+- **Remote-callable ready**  
+  Can be hosted later through ConnectOnion-style agent serving.
+
+---
+
+## Demo
+
+<p align="center">
+  <img src="./assets/demo.gif" alt="Demo GIF" width="100%" />
+</p>
+
+<p align="center">
+  <em>Add a short GIF here showing: run → input company → output brief.</em>
+</p>
+
+---
+
+## Example output
 
 ```text
-.
-├── main.py
-├── tools.py
-├── prompts.py
-├── requirements.txt
-├── .env.example
-└── README.md
+1. One-line summary
+A concise description of the startup in one sentence.
+
+2. What the company/product does
+A practical explanation of the product, market, or infrastructure layer.
+
+3. Product philosophy / worldview
+A short interpretation of how the team seems to think about users, systems, or the future.
+
+4. Key differentiators
+A focused list of meaningful differences versus generic alternatives.
+
+5. Risks / open questions
+Things that feel unclear, fragile, over-claimed, or strategically important.
+
+6. Interview talking points
+Useful points worth bringing into a founder or team conversation.
+
+7. Three smart questions to ask the founder
+Questions that signal preparation, curiosity, and product judgment.
 ````
 
 ---
 
-## Requirements
+## Architecture
 
-Before running the project, make sure you have:
+<p align="center">
+  <img src="./assets/architecture.png" alt="Architecture Diagram" width="100%" />
+</p>
 
-* **Python 3.11+**
-* an **OpenAI API key**
-* an internet connection for:
+### Flow
 
-  * fetching public website / GitHub content
-  * sending model requests
+1. User provides a company name
+2. Optional public sources are added:
 
----
-
-## Setup
-
-### 1. Clone the repository
-
-**GitHub:**
-`https://github.com/BraxSim/Scout-Agent`
-
-Clone it locally and enter the folder.
-
-### 2. Create a virtual environment
-
-Use your preferred Python virtual environment workflow.
-
-### 3. Install dependencies
-
-Install all packages from `requirements.txt`.
-
-### 4. Create your environment file
-
-Copy `.env.example` to `.env`, then replace the placeholder value with your real OpenAI API key.
-
-Your `.env` file should contain:
-
-**OPENAI_API_KEY=your_openai_api_key_here**
+   * website URL
+   * GitHub repository URL
+3. Tool functions gather source material
+4. The agent builds a compact source bundle
+5. OpenAI analyzes the bundle
+6. The agent returns an interview-oriented startup brief
 
 ---
 
-## Running the agent
+## Why ConnectOnion
 
-### Normal mode
+This repo is intentionally designed to show **clear framework usage**, not a custom hand-rolled agent loop.
 
-Run the main script normally.
+It demonstrates ConnectOnion through:
 
-You will be prompted for:
+* `Agent(...)` as the core runtime
+* plain Python functions attached as tools
+* `agent.input(...)` for task execution
+* `agent.auto_debug()` for debugging
+* `host(agent)` as the path toward remote-callable agents
 
-* company name
-* website URL *(optional)*
-* GitHub repository URL *(optional)*
-
-The agent will gather available public materials and return the seven-part scouting brief.
-
----
-
-### Debug mode
-
-Run the project with:
-
-`--debug`
-
-This enables the ConnectOnion debugging flow so you can inspect how the agent behaves.
-
-Use this when you want to understand:
-
-* how the agent thinks through the task
-* when tools are called
-* how outputs are formed
+So this project is not just “using an LLM.”
+It is structured as a real **tool-using agent**.
 
 ---
 
-### Serve mode
-
-Run the project with:
-
-`--serve`
-
-This attempts to expose the agent through ConnectOnion hosting.
-
-#### Note
-
-Serve mode depends on the installed ConnectOnion version supporting `host`.
-If `host` is unavailable, the script should report that cleanly instead of crashing.
-
----
-
-## Example usage
-
-### Example input
-
-* **Company name:** OpenAI
-* **Website URL:** `https://openai.com`
-* **GitHub repo URL:** `https://github.com/openai/openai-python`
-
-### Example output shape
-
-#### 1. One-line summary
-
-A concise description of the company in one sentence.
-
-#### 2. What the company/product does
-
-A practical explanation of the core product, platform, or business.
-
-#### 3. Product philosophy / worldview
-
-A short interpretation of how the company seems to think about the world, technology, or users.
-
-#### 4. Key differentiators
-
-A list of meaningful differences versus more generic competitors or approaches.
-
-#### 5. Risks / open questions
-
-Concerns, unknowns, tradeoffs, or missing information worth paying attention to.
-
-#### 6. Interview talking points
-
-Useful points you could bring up in a founder, startup, or product conversation.
-
-#### 7. Three smart questions to ask the founder
-
-Questions that show preparation, curiosity, and strategic thinking.
-
----
-
-## How the tools work
-
-The current toolset is intentionally simple.
+## Current toolset
 
 ### `fetch_website_text(url)`
 
-Fetches visible text from a public webpage.
+Fetches visible text from a public webpage by:
 
-It:
-
-* validates the URL
-* requests the page
-* removes script / style / noscript content
-* extracts visible text
-* normalizes whitespace
-* trims overly long content
-
----
+* validating the URL
+* requesting the page
+* removing scripts, styles, and `noscript`
+* extracting visible text
+* normalizing whitespace
+* trimming long content
 
 ### `fetch_github_readme(repo_url)`
 
 Fetches README content from a public GitHub repository.
 
-It currently tries common raw file locations such as:
+It currently tries common raw README locations such as:
 
 * `main/README.md`
 * `master/README.md`
@@ -253,80 +169,145 @@ It currently tries common raw file locations such as:
 * `main/README.txt`
 * `master/README.txt`
 
-This keeps the implementation simple while covering many public repos.
-
----
-
 ### `normalize_inputs(...)`
 
-Turns raw user input into a compact, clean context block.
-
-This helps the agent reason over:
-
-* what was provided
-* what is missing
-* how to frame the task
-
----
+Converts raw user input into a compact context block.
 
 ### `build_source_bundle(...)`
 
 Combines:
 
-* user input
+* user inputs
 * website text
 * GitHub README text
 
-into one structured source bundle for the agent.
-
-This is the main aggregation layer before final analysis.
+into one structured bundle for analysis.
 
 ---
 
-## Notes and limitations
+## Quickstart
 
-A few practical things to know:
+### 1. Clone the repo
 
-* If `OPENAI_API_KEY` is missing, the script exits early with an error message.
-* Website extraction is **best-effort** and may be weak on JavaScript-heavy websites.
-* GitHub README fetching currently works only for **public repositories** and **common README file names**.
-* Very long source texts are trimmed before being passed onward.
-* This project is meant to show:
+```bash
+git clone https://github.com/BraxSim/Scout-Agent.git
+cd Scout-Agent
+```
 
-  * a clean ConnectOnion demo
-  * a practical startup interview workflow
-    not exhaustive web crawling or enterprise-grade research coverage.
+### 2. Create a virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure your API key
+
+Copy `.env.example` to `.env` and fill in your OpenAI key:
+
+```env
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+### 5. Run
+
+```bash
+python main.py
+```
 
 ---
 
-## Suggested next improvements
+## Modes
 
-Good next upgrades for this repo would be:
+### Normal mode
 
-* improve GitHub README branch and file detection
-* add optional company homepage auto-discovery
-* support basic markdown cleanup for README content
-* add structured JSON output mode
-* add tests for tool functions
-* pin and document a known-good ConnectOnion version
-* upgrade and document the OpenAI SDK path if moving to a newer client version
+Run the CLI and provide:
+
+* company name
+* optional website URL
+* optional GitHub repo URL
+
+### Debug mode
+
+```bash
+python main.py --debug
+```
+
+Use this to inspect tool usage and agent behavior.
+
+### Serve mode
+
+```bash
+python main.py --serve
+```
+
+This is the path toward exposing the agent as a remotely callable service, depending on the installed ConnectOnion version.
+
+---
+
+## Project structure
+
+```text
+.
+├── main.py
+├── tools.py
+├── prompts.py
+├── requirements.txt
+├── .env.example
+├── README.md
+└── assets/
+    ├── hero.png
+    ├── demo.gif
+    └── architecture.png
+```
+
+---
+
+## Limitations
+
+Current limitations include:
+
+* public websites only
+* public GitHub repositories only
+* no multi-page crawling
+* no JavaScript-heavy scraping support
+* no persistence layer
+* no frontend UI yet
+
+This repo is meant to be a **clean demo and strong foundation**, not an exhaustive research platform.
+
+---
+
+## Roadmap
+
+* [ ] Improve GitHub README branch / file detection
+* [ ] Add homepage auto-discovery
+* [ ] Add markdown cleanup for README content
+* [ ] Support structured JSON output mode
+* [ ] Add tests for tool functions
+* [ ] Add polished screenshots / GIFs
+* [ ] Add hosted remote-callable demo version
 
 ---
 
 ## Design philosophy
 
-This project follows a simple principle:
-
 > **Do one thing clearly, and make the framework usage obvious.**
 
-That means:
+This project favors:
 
 * small scope
+* clear output
 * readable code
 * minimal abstraction
-* practical output
-* easy local demo
-* clear ConnectOnion usage
+* practical use cases
+* obvious ConnectOnion integration
 
 ---
 
@@ -334,8 +315,4 @@ That means:
 
 Built as a minimal **ConnectOnion + OpenAI** demo for startup scouting and interview preparation.
 
-````
-
-```env
-OPENAI_API_KEY=your_openai_api_key_here
-````
+```

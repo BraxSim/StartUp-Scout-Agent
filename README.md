@@ -186,13 +186,15 @@ This attempts to expose the agent through ConnectOnion hosting.
 ## 🧪 Example usage
 
 ### Example input
-
+```text
 * **Company name:** OpenAI
 * **Website URL:** `https://openai.com`
 * **GitHub repo URL:** `https://github.com/openai/openai-python`
+```
 
 ### Example output shape
 
+```text
 #### 1. One-line summary
 
 A concise description of the company in one sentence.
@@ -220,25 +222,25 @@ Useful points you could bring up in a founder, startup, or product conversation.
 #### 7. Three smart questions to ask the founder
 
 Questions that show preparation, curiosity, and strategic thinking.
-
+```
 ---
 
 ## 🛠 Tools
-
+```markdown
 ### `fetch_website_text(url)`
-
+```
 Fetches visible text from a public webpage.
-
+```markdown
 ### `fetch_github_readme(repo_url)`
-
+```
 Fetches README content from a public GitHub repository.
-
+```markdown
 ### `normalize_inputs(...)`
-
+```
 Turns raw user input into a compact, clean context block.
-
+```markdown
 ### `build_source_bundle(...)`
-
+```
 Combines user input, website text, and GitHub README text into one structured source bundle for the agent.
 
 ---
@@ -250,11 +252,11 @@ Combines user input, website text, and GitHub README text into one structured so
 * GitHub README fetching currently works only for **public repositories** and **common README file names**.
 * Very long source texts are trimmed before being passed onward.
 * This project is meant to show:
-
+```markdown
   * a clean ConnectOnion demo
   * a practical startup interview workflow
   * not exhaustive web crawling or enterprise-grade research coverage
-
+```
 ---
 
 ## 🧠 Design philosophy
@@ -263,25 +265,14 @@ Combines user input, website text, and GitHub README text into one structured so
 
 This project favors:
 
+```text
 * small scope
 * readable code
 * minimal abstraction
 * practical output
 * easy local demo
 * clear ConnectOnion usage
-
----
-
-## 🔮 Suggested next improvements
-
-* improve GitHub README branch and file detection
-* add optional company homepage auto-discovery
-* support basic markdown cleanup for README content
-* add structured JSON output mode
-* add tests for tool functions
-* pin and document a known-good ConnectOnion version
-* upgrade and document the OpenAI SDK path if moving to a newer client version
-
+```
 ---
 
 ## 🙌 Credits

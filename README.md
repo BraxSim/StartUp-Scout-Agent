@@ -220,6 +220,7 @@ Useful points you could bring up in a founder, startup, or product conversation.
 7. Three smart questions to ask the founder
 Questions that show preparation, curiosity, and strategic thinking.
 ---
+```
 
 ## 🛠 Tools
 ```markdown
